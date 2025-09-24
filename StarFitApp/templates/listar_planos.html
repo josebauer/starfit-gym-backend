@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planos Cadastrados</title>
+</head>
+<body>
+  <h1>Planos Cadastrados</h1>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>Nome</th>
+        <th>Duração</th>
+        <th>Descrição</th>
+        <th>Preço</th>
+    </tr>
+    {% for plano in planos %}
+    <tr>
+        <td>{{ plano.nome }}</td>
+        <td>{{ plano.duracao }}</td>
+        <td>{{ plano.descricao }}</td>
+        <td>R$ {{ plano.preco }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">Nenhum plano cadastrado</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <br>
+  <a href="{% url 'cadastrar-plano' %}">Cadastrar novo plano</a>
+</body>
+</html>
