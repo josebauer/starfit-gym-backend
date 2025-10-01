@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar Aluno</title>
+</head>
+<style>
+  * {
+    margin: 0;
+    font-family: Verdana;
+  }
+
+  header {
+    background-color: #ff0000;
+    margin-bottom: 2rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    color: #FFF;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 2rem;
+  }
+  
+  nav a {
+    text-decoration: none;
+    color: #FFF;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+</style>
+<body>
+  <header>
+    <nav>
+      <p class="logo">StarFit Gym</p>
+      <a href="{% url 'cadastrar-plano' %}">Cadastrar Plano</a>
+      <a href="{% url 'listar-planos' %}">Listar Planos</a>
+      <a href="{% url 'cadastrar-aluno' %}">Cadastrar Aluno</a>
+      <a href="{% url 'listar-alunos' %}">Listar Alunos</a>
+      <a href="{% url 'calcular-imc' %}">Calcular IMC</a>
+    </nav>
+  </header>
+  <h1>Cadastrar Aluno</h1>
+  <hr><br>
+  <form method="post">
+    {% csrf_token %}
+    <label for="nome">Nome do Aluno:</label>
+    <input type="text" id="nome" name="nome" required>
+
+    <label for="cpf" style="padding: 10px;">CPF:</label>
+    <input type="text" id="cpf" name="cpf" required>
+
+    <label for="telefone" style="padding: 10px;">Telefone:</label>
+    <input type="text" id="telefone" name="telefone" required>
+    
+    <label for="email" style="padding: 10px;">Email:</label>
+    <input id="email" name="email" type="email" required><br><br>
+
+    <label for="endereco">Endereço:</label>
+    <textarea id="endereco" name="endereco" required rows="10" cols="40"></textarea><br><br>
+        
+    <label for="data_nascimento">Data de Nascimento:</label>
+    <input id="data_nascimento" name="data_nascimento" type="date" required><br><br>
+    
+    
+    <button type="submit">Cadastrar</button>
+  </form>
+  {% if novo_aluno %}
+    <p>Aluno cadastrado com sucesso!</p>
+    <a href="{% url 'listar-alunos' %}">Ver Alunos cadastrados</a>
+  {% endif %}
+</body>
+</html>

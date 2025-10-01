@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alunos Cadastrados</title>
+</head>
+<style>
+  * {
+    margin: 0;
+    font-family: Verdana;
+  }
+
+  header {
+    background-color: #ff0000;
+    margin-bottom: 2rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    color: #FFF;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 2rem;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #FFF;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+</style>
+<body>
+  <header>
+    <nav>
+      <p class="logo">StarFit Gym</p>
+      <a href="{% url 'cadastrar-plano' %}">Cadastrar Plano</a>
+      <a href="{% url 'listar-planos' %}">Listar Planos</a>
+      <a href="{% url 'cadastrar-aluno' %}">Cadastrar Aluno</a>
+      <a href="{% url 'listar-alunos' %}">Listar Alunos</a>
+      <a href="{% url 'calcular-imc' %}">Calcular IMC</a>
+    </nav>
+  </header>
+  <h1>Alunos Cadastrados</h1>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>Nome</th>
+        <th>CPF</th>
+        <th>telefone</th>
+        <th>email</th>
+        <th>endereço</th>
+        <th>data de nascimento</th>
+    </tr>
+    {% for aluno in alunos %}
+    <tr>
+        <td>{{ aluno.nome }}</td>
+        <td>{{ aluno.cpf }}</td>
+        <td>{{ aluno.telefone }}</td>
+        <td>{{ aluno.email }}</td>
+        <td>{{ aluno.endereco }}</td>
+        <td>{{ aluno.data_nascimento }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4">Nenhum aluno cadastrado</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <br>
+  <a href="{% url 'cadastrar-aluno' %}">Cadastrar novo aluno</a>
+</body>
+</html>

@@ -5,7 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calcular IMC</title>
 </head>
+<style>
+  * {
+    margin: 0;
+    font-family: Verdana;
+  }
+  
+  header {
+    background-color: #ff0000;
+    margin-bottom: 2rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    color: #FFF;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 2rem;
+  }
+  
+  nav a {
+    text-decoration: none;
+    color: #FFF;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+</style>
 <body>
+  <header>
+    <nav>
+      <p class="logo">StarFit Gym</p>
+      <a href="{% url 'cadastrar-plano' %}">Cadastrar Plano</a>
+      <a href="{% url 'listar-planos' %}">Listar Planos</a>
+      <a href="{% url 'cadastrar-aluno' %}">Cadastrar Aluno</a>
+      <a href="{% url 'listar-alunos' %}">Listar Alunos</a>
+      <a href="{% url 'calcular-imc' %}">Calcular IMC</a>
+    </nav>
+  </header>
   <h1>Calcular IMC</h1>
 
   <form method="post">

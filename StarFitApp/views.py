@@ -26,6 +26,24 @@ planos = [
     "preco": 1200.00
   },
 ]
+alunos = [
+  {
+    "nome": "Josnei Rodrigues",
+    "cpf": "123.456.787-00",
+    "telefone": "(47) 99777-0000",
+    "email": "josnei@outlook.com",
+    "endereco": "Rua Caetano Costa, nº 144, Centro - Canoinhas/SC",
+    "data_nascimento": "10/10/2000"
+  },
+  {
+    "nome": "Pedro da Silva",
+    "cpf": "000.432.874-10",
+    "telefone": "(47) 90290-1222",
+    "email": "predosilva@gmail.com",
+    "endereco": "Rua Coronel Albuquerque, nº 144, Centro - Canoinhas/SC",
+    "data_nascimento": "10/01/1992"
+  }
+]
 
 def cadastrar_plano(request):
   nome = None
@@ -60,6 +78,47 @@ def cadastrar_plano(request):
 
 def listar_planos(request):
   return render(request, 'listar_planos.html', {'planos': planos})
+
+def cadastrar_aluno(request):
+  nome = None
+  cpf = None
+  telefone = None
+  email = None
+  endereco = None
+  data_nascimento = None
+  novo_aluno = None
+  
+  if request.method == 'POST':
+    nome = request.POST.get("nome")
+    cpf = request.POST.get("cpf")
+    telefone = request.POST.get("telefone")
+    email = request.POST.get('email')
+    endereco = request.POST.get('endereco')
+    data_nascimento = request.POST.get('data_nascimento')
+    
+    novo_aluno = { 
+      'nome': nome,
+      'cpf': cpf,
+      'telefone': telefone,
+      'email': email,
+      'endereco': endereco,
+      'data_nascimento': data_nascimento
+    }
+    
+    alunos.append(novo_aluno)
+  
+  return render(request, 'form_cadastro_aluno.html', {
+    'novo_aluno': novo_aluno,
+    'nome': nome,
+    'cpf': cpf,
+    'telefone': telefone,
+    'email': email,
+    'endereco': endereco,
+    'data_nascimento': data_nascimento
+  })
+
+def listar_alunos(request):
+  return render(request, 'listar_alunos.html', {'alunos': alunos})
 
 def calcular_imc(request):
   imc = None 
@@ -99,5 +158,5 @@ def calcular_imc(request):
     }
   )
     
-    
-  
+def mostrar_pagina_inicial(request):
+  return render(request, 'home.html')
